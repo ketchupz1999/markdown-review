@@ -32,6 +32,8 @@ The interface is in Simplified Chinese. Documents can contain any language.
 
 Open **最近事项** in the sidebar to see files sorted by modification time. Use **配置最近事项** to set a fixed local directory and a limit of 1–500 files (default 50). Leave the directory blank to use the open folder. Select a passage to add a margin comment. Edit, delete, resolve or reopen a comment in its card. **复制给 Agent** copies an English revision prompt containing the file reference and only open comments, in document order. For standalone images, use the zoom, original-size and fit-to-window controls. These features are available when building this branch.
 
+When opening a local `.html` / `.htm` file directly in the browser (including interactive HTML pages and slide decks), the page renders natively with an isolated floating review toolbar and side drawer: comment on selected text, on the current page/slide, or by picking any visual element; click a note to jump back to its slide or section; and copy all open comments for an agent with one click. Notes are stored locally in the extension and the overlay hides automatically in fullscreen mode.
+
 ## Install
 
 Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/md-preview/flkpjbddgjpnmfipmkhpphdkejbcbhjd), or load the ZIP manually:

@@ -15,6 +15,11 @@ export function isLocalMarkdownURL(value) {
   return !!url && /\.(md|markdown|mdown|mkd|mdx)$/i.test(decodeURIComponent(new URL(url).pathname));
 }
 
+export function isLocalHTMLURL(value) {
+  const url = localFileURL(value);
+  return !!url && /\.html?$/i.test(decodeURIComponent(new URL(url).pathname));
+}
+
 /** 按文件 URL 解析文档引用，保留标题片段，始终禁止切换到联网协议。 */
 export function localFileReference(currentURL, reference) {
   if (!localFileURL(currentURL) || typeof reference !== 'string' || /[\u0000-\u001f\u007f\\]/.test(reference)) return null;

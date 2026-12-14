@@ -1,13 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { localFileURL, isLocalMarkdownURL, localFileReference } from '../src/file-url-policy.js';
+import { localFileURL, isLocalMarkdownURL, isLocalHTMLURL, localFileReference } from '../src/file-url-policy.js';
 import { parseDirectoryListing, LocalURLDirectory } from '../src/file-url.js';
 import { parseMarkdown } from '../src/markdown.js';
+import { reviewPrompt } from '../src/review-prompt.js';
 
 test('automatic preview only accepts local Markdown, never remote or network shares', () => {
   for (const url of ['file:///tmp/README.md', 'file:///tmp/中文%20说明.MD#title', 'file:///tmp/note.markdown']) assert.equal(isLocalMarkdownURL(url), true, url);
   for (const url of ['https://example.com/a.md', 'http://localhost/a.md', 'file://server/share/a.md', 'file:////server/share/a.md', 'file:///tmp/a.png', 'file:///tmp/a.html', 'file:///tmp/a.md.exe', 'file:///tmp/a%2fb.md', 'file:///tmp/a%5cb.md', 'file:///tmp/a%00.md']) assert.equal(isLocalMarkdownURL(url), false, url);
   assert.equal(localFileURL('file:///tmp/a.md?query#title'), 'file:///tmp/a.md');
+});
+
+test('HTML review overlay only accepts local HTML files, never remote or network shares', () => {
+  for (const url of ['file:///tmp/deck.html', 'file:///tmp/deck.html#24', 'file:///tmp/中文%20页面.HTM?v=1']) assert.equal(isLocalHTMLURL(url), true, url);
+  for (const url of ['https://example.com/a.html', 'http://localhost/a.html', 'file://server/share/a.html', 'file:///tmp/a.md', 'file:///tmp/a.html.txt', 'file:///tmp/a%2fb.html']) assert.equal(isLocalHTMLURL(url), false, url);
+});
+
+test('reviewPrompt preserves Markdown format and supports HTML location and element targets', () => {
+  const mdPrompt = reviewPrompt('/tmp/doc.md', [
+    { quote: 'second', start: 20, created: 1, text: 'Fix B', resolved: false },
+    { quote: 'first', start: 5, created: 2, text: 'Fix A', resolved: false },
+    { quote: 'done', start: 1, created: 3, text: 'Ignored', resolved: true },
+  ]);
+  assert.match(mdPrompt, /1\. On: "first"\n   > Fix A\n\n2\. On: "second"\n   > Fix B$/);
+  assert.doesNotMatch(mdPrompt, /Ignored/);
+
+  const htmlPrompt = reviewPrompt('/tmp/deck.html', [
+    { location: '第 12 页 · 总结', slideIndex: 12, start: 0, created: 1, quote: '', target: '', text: '整页精简', resolved: false },
+    { location: '第 2 页 · 封面', slideIndex: 2, start: 10, created: 2, quote: '主标题', target: '', text: '字号加大', resolved: false },
+    { location: '第 2 页 · 封面', slideIndex: 2, start: 20, created: 3, quote: '', target: '图片「配图」', text: '换高对比图', resolved: false },
+  ]);
+  assert.match(htmlPrompt, /1\. \[第 2 页 · 封面\] On: "主标题"\n   > 字号加大/);
+  assert.match(htmlPrompt, /2\. \[第 2 页 · 封面\] On: 图片「配图」\n   > 换高对比图/);
+  assert.match(htmlPrompt, /3\. \[第 12 页 · 总结\] On: \(整页\)\n   > 整页精简/);
 });
 
 test('directory rows are parsed as data and cannot point outside their parent', () => {
