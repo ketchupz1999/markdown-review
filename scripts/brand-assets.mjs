@@ -58,6 +58,5 @@ for (const [directory, name, source] of [[store, 'promo-small-440x280', small], 
   await writeFile(new URL(`${name}.svg`, directory), source);
   await writeFile(new URL(`${name}.png`, directory), rgbPNG(new Resvg(source, { font: { loadSystemFonts: true } }).render()));
 }
-await writeFile(new URL('icon-512.png', brand), new Resvg(icon, { fitTo: { mode: 'width', value: 512 } }).render().asPng());
-await writeFile(new URL('icon-128.png', store), new Resvg(icon).render().asPng());
+await writeFile(new URL('icon-128.png', store), await readFile(new URL('../public/icons/128.png', import.meta.url)));
 console.log('Brand assets and Chrome Web Store promotional images generated.');

@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="https://github.com/ketchupz1999/markdown-review-allinone/releases/latest">下载</a> · <a href="docs/PRIVACY.md">隐私说明</a></p>
 
-# Markdown Review All-in-One
+# <img src="docs/brand/icon-512.png" alt="Markdown Review All-in-One 头像" width="38" align="absmiddle"> Markdown Review All-in-One
 
 在 Chrome 和 Edge 中预览本地 Markdown，支持大纲、文件树、代码高亮和 Mermaid 图表。所有内容都在本机处理。
 

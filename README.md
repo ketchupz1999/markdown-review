@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/ketchupz1999/markdown-review-allinone/releases/latest">Download</a> · <a href="docs/PRIVACY.md">Privacy</a></p>
 
-# Markdown Review All-in-One
+# <img src="docs/brand/icon-512.png" alt="Markdown Review All-in-One icon" width="38" align="absmiddle"> Markdown Review All-in-One
 
 Preview local Markdown in Chrome and Edge, with an outline, a file explorer, syntax highlighting, and Mermaid diagrams. All processing happens on your device.
 
