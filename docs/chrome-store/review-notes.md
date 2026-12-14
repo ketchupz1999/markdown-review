@@ -2,13 +2,13 @@
 
 ## Single purpose
 
-Provide read-only previews and navigation for local Markdown documents. The outline, local file explorer, Mermaid diagrams, and static previews of related local HTML documents all support this single purpose: reading local documentation.
+Provide offline, read-only local document preview and review annotation for local Markdown and HTML files (`file:///*`). The outline, local file explorer, Mermaid diagrams, margin review notes, and floating review overlay on local HTML pages all serve this single purpose: reading and annotating local documents on-device.
 
 ## File access
 
-The extension uses `file:///*` because users can open Markdown from any local folder. It reads the opened file, its surrounding directory listing, and supported local document references. Chrome separately requires the user to enable **Allow access to file URLs**. HTTP/HTTPS hosts and network file shares are not allowed.
+The extension uses `file:///*` because users can open local Markdown or HTML documents from any local folder. It reads the opened file, its surrounding directory listing, and supported local document references. Chrome separately requires the user to enable **Allow access to file URLs**. HTTP/HTTPS hosts and network file shares are never accessed or modified.
 
-The content script replaces only top-level local Markdown pages. The service worker validates the browser-supplied sender URL, frame, and extension ID. The web-accessible `reader.html` is a navigation entry for local pages and exposes no file-reading API to websites.
+The content script replaces only top-level local Markdown pages (`reader.html`) and mounts an isolated Shadow DOM review overlay on top-level local HTML pages without modifying the underlying file. The service worker validates the browser-supplied sender URL, frame, and extension ID on every message. Review notes are stored strictly locally in the extension's browser storage (localStorage / IndexedDB). The web-accessible `reader.html` is a navigation entry for local pages and exposes no file-reading API to websites.
 
 Manual folder selection uses read-only File System Access handles. References in this mode are confined to the selected root. Source files are never edited or deleted.
 
