@@ -2,29 +2,29 @@
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/ketchupz1999/markdown-review-allinone/releases/latest">Download</a> · <a href="docs/PRIVACY.md">Privacy</a></p>
 
-# <img src="docs/brand/icon-512.png" alt="Markdown Review All-in-One icon" width="38" align="absmiddle"> Markdown Review All-in-One
+# Markdown Review All-in-One
 
-Preview local Markdown in Chrome and Edge, with an outline, a file explorer, syntax highlighting, and Mermaid diagrams. All processing happens on your device.
+Preview and annotate local Markdown and HTML documents offline in Chrome and Edge, with margin review comments, one-click export for AI agents, an outline, a file explorer, syntax highlighting, and Mermaid diagrams. All processing happens on your device.
 
 The interface is in Simplified Chinese. Documents can contain any language.
 
-![Markdown preview](docs/chrome-store/assets/01-reading-1280x800.png)
+![Markdown preview and margin review](docs/chrome-store/assets/01-reading-1280x800.png)
 
 ## Features
 
 - **Automatic preview.** Open local Markdown after enabling file URL access.
-- **Document navigation.** An outline, a separate file tree, and filename search.
+- **Margin review & Copy for Agent.** Select passages to leave review comments and copy all open feedback as structured instructions for AI coding agents.
+- **Local HTML floating review.** Open local `.html` / `.htm` files natively (including interactive pages and slide decks) with an isolated floating review bar and side drawer.
+- **Document navigation.** An outline, a separate file tree, filename search, and a configurable Recent tab.
 - **Readable content.** Tables, task lists, code highlighting, and Mermaid sequence diagrams, flowcharts, state diagrams, and ER diagrams.
-- **Flexible layout.** Content fills the reading area at any browser zoom. Wide tables scroll within their own region; diagrams open in an enlarged view.
-- **Reading tools.** Light and dark themes, source view, adjustable text size, automatic refresh, and reading-position recovery.
-- **Related files.** Static HTML previews with supported local styles and images, plus CSS syntax highlighting and color swatches.
+- **Reading tools.** Light and dark themes, source view, adjustable text size, automatic refresh, reading-position recovery, and image zoom controls.
 
-<details><summary>File explorer, diagrams, dark theme, and HTML preview</summary>
+<details><summary>More screenshots: HTML floating review, file explorer, diagrams, and dark theme</summary>
 
+![Local HTML floating review](docs/chrome-store/assets/05-html-1280x800.png)
 ![File explorer](docs/chrome-store/assets/02-files-1280x800.png)
 ![Mermaid diagrams](docs/chrome-store/assets/03-mermaid-1280x800.png)
 ![Dark theme](docs/chrome-store/assets/04-dark-1280x800.png)
-![Static HTML preview](docs/chrome-store/assets/05-html-1280x800.png)
 
 </details>
 

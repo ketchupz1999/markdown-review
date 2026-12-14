@@ -2,29 +2,29 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="https://github.com/ketchupz1999/markdown-review-allinone/releases/latest">下载</a> · <a href="docs/PRIVACY.md">隐私说明</a></p>
 
-# <img src="docs/brand/icon-512.png" alt="Markdown Review All-in-One 头像" width="38" align="absmiddle"> Markdown Review All-in-One
+# Markdown Review All-in-One
 
-在 Chrome 和 Edge 中预览本地 Markdown，支持大纲、文件树、代码高亮和 Mermaid 图表。所有内容都在本机处理。
+在 Chrome 和 Edge 中离线预览与批注本地 Markdown 和 HTML 文档，支持页边批注、一键复制给 AI Agent、大纲、文件树、代码高亮和 Mermaid 图表。所有内容都在本机处理。
 
 界面使用简体中文，文档可以包含任意语言。
 
-![Markdown 阅读界面](docs/chrome-store/assets/01-reading-1280x800.png)
+![Markdown 阅读与页边批注](docs/chrome-store/assets/01-reading-1280x800.png)
 
 ## 功能
 
 - **自动预览**：开启文件网址权限后，用浏览器打开本地 Markdown 即可阅读。
-- **文档导航**：大纲定位、独立文件树与文件名搜索。
+- **页边批注与复制给 Agent**：在 Markdown 里划词写批注，右侧卡片管理待处理/已解决，一键整理成修改指令发给 AI 助手。
+- **本地 HTML 悬浮批注**：直接打开本地 `.html` / `.htm`（含交互脚本和本地 HTML PPT）时保持原生渲染，右下角自动挂载独立悬浮批注条与侧边抽屉。
+- **文档导航**：大纲定位、独立文件树、文件名搜索与「最近事项」。
 - **清晰排版**：表格、任务列表、代码高亮，以及 Mermaid 时序图、流程图、状态图和 ER 图。
-- **灵活布局**：正文随浏览器缩放铺满阅读区，宽表格在自身区域内滚动，图表可以放大查看。
-- **阅读工具**：深浅主题、源码视图、文字大小、自动刷新和阅读位置恢复。
-- **相关文件**：HTML 静态预览可加载支持的本地样式和图片，CSS 文件支持高亮与色值预览。
+- **阅读工具**：深浅主题、源码视图、文字大小、自动刷新、阅读位置恢复与图片缩放。
 
-<details><summary>文件树、图表、深色主题与 HTML 预览</summary>
+<details><summary>更多截图：本地 HTML 悬浮批注、文件树、Mermaid 图表与深色主题</summary>
 
+![本地 HTML 悬浮批注](docs/chrome-store/assets/05-html-1280x800.png)
 ![文件树](docs/chrome-store/assets/02-files-1280x800.png)
 ![Mermaid 图表](docs/chrome-store/assets/03-mermaid-1280x800.png)
 ![深色主题](docs/chrome-store/assets/04-dark-1280x800.png)
-![HTML 静态预览](docs/chrome-store/assets/05-html-1280x800.png)
 
 </details>
 

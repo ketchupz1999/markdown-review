@@ -29,7 +29,7 @@
   .sidebar { position: relative; background: var(--sidebar); border-right: 1px solid var(--line); display: flex; flex-direction: column; width: 236px; min-height: 0; overflow: hidden; }
   .sidebar-hidden .sidebar { visibility: hidden; }
   .sidebar-header { display: flex; align-items: center; gap: 8px; height: 64px; flex-shrink: 0; padding: 0 14px; border-bottom: 1px solid var(--line); }
-  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; }
+  .brand-mark { width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px; }
   .sidebar-header>strong { white-space: nowrap; font-size: 13px; font-weight: 600; letter-spacing: -.25px; }
   .sidebar-tools { display: flex; margin-left: auto; gap: 1px; }
   .sidebar-tools .icon-button { width: 26px; height: 26px; padding: 5px; }

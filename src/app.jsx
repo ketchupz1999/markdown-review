@@ -559,7 +559,7 @@ function App() {
   return <div class={`app ${sidebarVisible ? '' : 'sidebar-hidden'} text-size-${preferences.font}`} onDragOver={(event) => event.preventDefault()} onDrop={onDrop}>
     <aside class="sidebar" aria-label="文档导航" inert={!sidebarVisible}>
       <header class="sidebar-header">
-        <span aria-hidden="true" class="reader-mark">M↓</span><strong>文档浏览</strong>
+        <img aria-hidden="true" class="brand-mark" src="icons/32.png" alt=""/><strong>文档浏览</strong>
         <div class="sidebar-tools"><IconButton icon="folder" label="打开文件夹" disabled={busy} onClick={chooseDirectory}/><IconButton icon="file" label="打开单个文件" onClick={chooseFile}/><IconButton icon="settings" label="阅读设置" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(!settingsOpen)}/></div>
       </header>
       {settingsOpen && <div class="settings-panel"><strong>阅读设置</strong><label class="font-setting">文字大小<select aria-label="文字大小" value={preferences.font} onChange={(event) => updatePreference('font', Number(event.currentTarget.value))}>{[16,18,20,22,24].map((size) => <option value={size}>{size}px</option>)}</select></label><label><input type="checkbox" checked={preferences.autoRefresh} onChange={(event) => updatePreference('autoRefresh', event.currentTarget.checked)}/>自动检测文件变化</label><label><input type="checkbox" checked={preferences.showHidden} onChange={(event) => updatePreference('showHidden', event.currentTarget.checked)}/>显示隐藏文件</label><RecentSettings key={JSON.stringify(recentSettings)} settings={recentSettings} onSave={next=>{
