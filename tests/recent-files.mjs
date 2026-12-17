@@ -67,7 +67,7 @@ try {
   await page.getByRole('button',{name:'写批注',exact:true}).click();
   await page.getByRole('textbox',{name:'批注意见'}).fill('从最近事项打开后留下的意见。');
   await page.getByRole('button',{name:'保存批注'}).click();
-  await expect(page.getByRole('button',{name:'批注 1',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'批注 1/1',exact:true})).toBeVisible();
   await browser.grantPermissions(['clipboard-read','clipboard-write']);await page.bringToFront();
   await page.getByRole('button',{name:'复制给 Agent'}).click();
   const clip=await page.evaluate(()=>navigator.clipboard.readText());

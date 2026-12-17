@@ -1,10 +1,10 @@
-export const DEMO = `# MD Preview
+export const DEMO = `# MD Review
 
-纯本地 Markdown 阅读器。
+阅读本地 Markdown 和 HTML，选中文字写批注。
 
 ## 主要功能
 
-- 自动预览本地 Markdown，默认显示大纲，切换「文件」浏览目录。
+- 自动预览本地 Markdown，用「大纲」跳转章节，用「文件」浏览目录。
 - 支持表格、代码高亮、Mermaid 时序图与流程图。
 - 支持 HTML 静态预览、图表放大、源码查看和主题切换。
 

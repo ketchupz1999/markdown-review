@@ -14,7 +14,7 @@ export function Welcome({ fileAccess, onOpenSettings, onCheckAccess, onOpenFile,
 
   return <section class="welcome" aria-labelledby="welcome-title">
     <header class="welcome-header">
-      <span class="welcome-kicker">MD PREVIEW</span>
+      <span class="welcome-kicker">MD REVIEW</span>
       <h1 id="welcome-title">开始阅读本地 Markdown</h1>
       <p>清晰排版、大纲与文件树，内容留在你的电脑上。</p>
     </header>
@@ -29,7 +29,7 @@ export function Welcome({ fileAccess, onOpenSettings, onCheckAccess, onOpenFile,
         <p class="welcome-reason">Chrome 还没有允许此扩展访问本地文件，因此打开 .md 时仍会显示源码。开启下面的权限即可。</p>
         <div class="welcome-steps-layout">
           <ol class="welcome-steps">
-            <li><span class="welcome-step-number">1</span><div><strong>打开此扩展的设置</strong><p>点击下方按钮，直接进入 MD Preview 的详情页。</p></div></li>
+            <li><span class="welcome-step-number">1</span><div><strong>打开此扩展的设置</strong><p>点击下方按钮，直接进入 MD Review 的详情页。</p></div></li>
             <li><span class="welcome-step-number">2</span><div><strong>开启「允许访问文件网址」</strong><p>英文名称是 <b>Allow access to file URLs</b>，在允许无痕模式下方。</p></div></li>
             <li><span class="welcome-step-number">3</span><div><strong>回来继续阅读</strong><p>返回这里会自动检测；原先打开的 .md 页面需要刷新。</p></div></li>
           </ol>

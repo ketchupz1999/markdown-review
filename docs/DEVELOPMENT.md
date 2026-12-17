@@ -22,6 +22,8 @@ Load `dist/` as an unpacked extension in Chrome or Edge, then enable **Allow acc
 | `src/file-url.js`, `src/file-url-policy.js` | Local file URL reads, directory listings, and reference validation |
 | `src/markdown.js` | Markdown rendering, local images, and scrollable tables |
 | `src/diagrams.js`, `src/diagram-policy.js`, `src/diagram-dialog.jsx` | Offline Mermaid rendering and enlarged views |
+| `src/review.jsx`, `src/review-file.js`, `src/review-prompt.js` | Markdown comments, personal thoughts, file identity and clipboard output |
+| `src/html-review.js` | Native HTML review overlay, including slide navigation |
 | `src/html-preview.js` | Sanitized static HTML and local CSS/image resources |
 | `public/manifest.json` | Manifest V3 metadata and permissions |
 
@@ -31,7 +33,7 @@ The extension requests only `file:///*` host access. Chrome separately requires 
 
 File URL mode resolves local references against the opened file's path. Manual directory selection uses read-only File System Access handles and confines relative references to the selected root. Neither mode writes to source files. HTTP/HTTPS hosts and remote file shares are rejected.
 
-Markdown raw HTML stays inert. Mermaid uses strict mode, ignores document-supplied global configuration, and sanitizes its SVG output. HTML previews use DOMPurify, a sandbox without script permission, and their own restrictive CSP. Supported local styles and images are read by the parent reader and embedded into the static preview; scripts, navigation, forms, remote resources, and CSS imports are disabled.
+Markdown raw HTML stays inert. Mermaid uses strict mode, ignores document-supplied global configuration, and sanitizes its SVG output. HTML previews inside the reader use DOMPurify, a sandbox without script permission, and their own restrictive CSP. Supported local styles and images are read by the parent reader and embedded into the static preview; scripts, navigation, forms, remote resources, and CSS imports are disabled.
 
 The extension CSP allows local file reads and bundled rendering code. It blocks remote connections, WebSockets, remote fonts, and remote scripts. Inline styles are allowed for document and diagram rendering; inline scripts and eval are not.
 
@@ -49,7 +51,7 @@ Recent file/folder references, paths, and reading positions are stored in Indexe
 
 Visible reader tabs check for file changes every two seconds. The refresh control also refreshes the directory. Automatic directory browsing depends on Chromium's local directory index format; manual folder selection is available if the index cannot be read.
 
-The interface is in Simplified Chinese. Firefox and Safari packages, math typesetting, standalone SVG previews, interactive HTML scripts, and full-text search are not provided.
+The interface is in Simplified Chinese. Firefox and Safari packages, math typesetting, standalone SVG previews, scripts inside static HTML previews, and full-text search are not provided.
 
 ## Verification
 
@@ -60,6 +62,9 @@ npm run test:browser
 npm run test:files
 npm run test:html
 npm run test:onboarding
+node tests/picker-review.mjs
+node tests/recent-files.mjs
+node tests/review-ideas.mjs
 ```
 
 `check` runs unit tests and builds the extension. Browser tests use isolated Chromium profiles and generated files, covering local access, rendering, navigation, real browser zoom, table scrolling, HTML isolation, and blocked outbound requests. They do not open personal documents. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` can select an existing compatible Chromium executable. Temporary test output goes to the ignored `.test-output/` directory.
@@ -74,8 +79,8 @@ npm run assets:screenshots
 npm run package
 ```
 
-`dist/` is the unpacked extension. `release/md-preview-1.0.2.zip` is the installable package, with `manifest.json` at its root. Packaging requires the `zip` command. All third-party license notices are included in the build.
+`dist/` is the unpacked extension. `release/md-preview-1.1.0.zip` is the installable package, with `manifest.json` at its root. Packaging requires the `zip` command. All third-party license notices are included in the build.
 
 Brand artwork is generated from repository SVG sources. Store screenshots use the files in `examples/`; their source, dimensions, and absence of outbound requests are checked by the screenshot script. [Store materials](chrome-store/README.md) list the upload assets and descriptions.
 
-Keep the version in `package.json`, the root package-lock entries, and `public/manifest.json` synchronized. CI builds and uploads an artifact; it does not publish a GitHub Release or submit to the Chrome Web Store.
+Keep the version in `package.json`, the root package-lock entries, and `public/manifest.json` synchronized. CI builds and uploads the ZIP on pushes and pull requests. Only a version tag pushed to `ketchupz1999/markdown-review` (for example, `v1.1.0`) can publish a GitHub Release. The release job reuses that run’s ZIP, checks the tag against the package and archived manifest, and takes the corresponding Chinese section from [the changelog](CHANGELOG.md). Chrome Web Store submission is separate.

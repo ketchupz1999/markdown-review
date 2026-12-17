@@ -4,26 +4,26 @@
 <rect x="48" y="40" width="96" height="96" rx="20" fill="#183823" opacity=".14" transform="translate(0 5)"/>
 <defs><clipPath id="owl-48-40"><rect x="48" y="40" width="96" height="96" rx="20" ry="20"/></clipPath></defs><image href="icon-512.png" x="48" y="40" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#owl-48-40)"/>
 <path d="M162 68h26l-4 14h-26z" fill="#c33219"/><path d="M188 68h7l-4 14h-7z" fill="#c33219"/>
-<text x="206" y="81" font-family="Menlo, monospace" font-size="17" fill="#423a32" letter-spacing="1.2">ALL-IN-ONE</text>
-<text x="162" y="114" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="16" fill="#776c5e">Offline Markdown &amp; HTML Review</text>
-<text x="45" y="232" font-family="Baskerville, Georgia, serif" font-size="108" fill="#27201e" letter-spacing="-4">Markdown</text>
-<text x="45" y="340" font-family="Baskerville, Georgia, serif" font-size="132" fill="#b13724" font-style="italic" letter-spacing="-4">Review</text>
-<text x="52" y="402" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="26" fill="#231e1e">Annotate Markdown &amp; local HTML.</text>
-<text x="52" y="438" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="26" fill="#231e1e">Copy your comments to an agent.</text>
+<text x="206" y="81" font-family="Menlo, PingFang SC, monospace" font-size="17" fill="#423a32" letter-spacing="1.2">MD REVIEW</text>
+<text x="162" y="114" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="16" fill="#776c5e">本地阅读与批注</text>
+<text x="45" y="232" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="108" fill="#27201e" letter-spacing="-4">Markdown</text>
+<text x="45" y="340" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="132" fill="#b13724" font-style="italic" letter-spacing="-4">Review</text>
+<text x="52" y="402" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="26" fill="#231e1e">在 Markdown 和 HTML 上写批注。</text>
+<text x="52" y="438" font-family="Helvetica Neue, PingFang SC, sans-serif" font-size="26" fill="#231e1e">勾选修改意见，复制给 Agent。</text>
 <g transform="rotate(-3 1020 248)">
 <rect x="650" y="66" width="900" height="460" fill="#d6cbb5" opacity=".55"/>
 <rect x="635" y="52" width="900" height="460" fill="#fffaf0" stroke="#c8baa4"/>
 <path d="M687 104H1440" stroke="#bfb29e"/>
-<text x="688" y="92" font-family="Menlo, monospace" font-size="20" fill="#776c5e">retention.md</text>
-<text x="685" y="183" font-family="Baskerville, Georgia, serif" font-size="55" fill="#231e1e">File retention</text>
-<text x="688" y="242" font-family="Baskerville, Georgia, serif" font-size="33" fill="#231e1e">Uploads expire</text>
+<text x="688" y="92" font-family="Menlo, PingFang SC, monospace" font-size="20" fill="#776c5e">文档管理.md</text>
+<text x="685" y="183" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="55" fill="#231e1e">文件保留期限</text>
+<text x="688" y="242" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="33" fill="#231e1e">上传的文件</text>
 <path d="M683 253l235-2 3 39-239 2z" fill="#f0cc55"/>
-<text x="688" y="283" font-family="Baskerville, Georgia, serif" font-size="38" fill="#231e1e">after 30 days.</text>
+<text x="688" y="283" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="38" fill="#231e1e">30 天后删除。</text>
 <path d="M681 296q125 5 237-1" fill="none" stroke="#be3c29" stroke-width="3"/>
 <path d="M925 272 C977 273 964 213 1024 219 M1011 211l14 8-15 7" fill="none" stroke="#b93726" stroke-width="3"/>
 <path d="M1039 183v118" stroke="#b93726" stroke-width="3"/>
-<text x="1059" y="207" font-family="Menlo, monospace" font-size="14" fill="#a03221" letter-spacing="1.6">REVIEW NOTE</text>
-<text x="1059" y="247" font-family="Baskerville, Georgia, serif" font-size="33" fill="#9f3020" font-style="italic">From upload</text>
-<text x="1059" y="284" font-family="Baskerville, Georgia, serif" font-size="33" fill="#9f3020" font-style="italic">or last edit?</text>
+<text x="1059" y="207" font-family="Menlo, PingFang SC, monospace" font-size="14" fill="#a03221" letter-spacing="1.6">批注</text>
+<text x="1059" y="247" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="33" fill="#9f3020" font-style="italic">从上传算起，</text>
+<text x="1059" y="284" font-family="Baskerville, Georgia, PingFang SC, serif" font-size="33" fill="#9f3020" font-style="italic">还是最后编辑？</text>
 <path d="M686 346h459M686 365h520M686 384h354" stroke="#d8cebc" stroke-width="5"/>
 </g></svg>

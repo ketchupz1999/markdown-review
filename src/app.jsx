@@ -339,7 +339,7 @@ function App() {
   }, [selection, revision]);
 
   useEffect(() => {
-    if (selection.demo) { document.title = 'MD Preview · 开始使用'; return; }
+    if (selection.demo) { document.title = 'MD Review · 开始使用'; return; }
     if (!article.current || !documentState || documentState.error) return;
     if (documentState.html && !sourceMode) return;
     const controller = new AbortController();
@@ -353,7 +353,7 @@ function App() {
       imagesReady = image.decode().catch(() => { if (!controller.signal.aborted) notify('无法解码这张图片。'); });
     }
     imagesReadyRef.current = imagesReady;
-    document.title = `${selection.path.split('/').at(-1)} · MD Preview`;
+    document.title = `${selection.path.split('/').at(-1)} · MD Review`;
     if (!documentState.parsed?.diagrams.length || sourceMode) {
       imagesReady.then(() => { if (!controller.signal.aborted) settleReadingPosition(); });
     }
@@ -502,7 +502,7 @@ function App() {
     const previewDocument = frame?.contentDocument;
     if (!previewDocument?.body || !documentState?.html) return;
     htmlScrollCleanup.current();
-    document.title = `${selection.path.split('/').at(-1)} · MD Preview`;
+    document.title = `${selection.path.split('/').at(-1)} · MD Review`;
     const onScroll = () => {
       position.current = { path: selection.path, top: frame.contentWindow.scrollY };
       let active = headings[0]?.id || '';
@@ -631,7 +631,7 @@ function App() {
 
           </article>}
           <div ref={reviewMargin} class="review-margin"/>
-          {documentState && !documentState.error && !selection.demo && <footer class="document-footer"><span>{selection.demo ? 'MD PREVIEW' : date ? `修改于 ${date}` : fileName}</span><span>{documentState.source !== undefined ? `${documentState.source.length.toLocaleString()} 字符` : `${Math.round(documentState.file.size / 1024)} KB`}<span class="footer-divider">·</span>只读</span></footer>}
+          {documentState && !documentState.error && !selection.demo && <footer class="document-footer"><span>{selection.demo ? 'MD REVIEW' : date ? `修改于 ${date}` : fileName}</span><span>{documentState.source !== undefined ? `${documentState.source.length.toLocaleString()} 字符` : `${Math.round(documentState.file.size / 1024)} KB`}<span class="footer-divider">·</span>只读</span></footer>}
         </div>
       </div>
     </main>

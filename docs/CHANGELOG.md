@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Markdown 批注跟随原文。点击高亮就能找到对应卡片，长批注和长引文可展开阅读。
+- 新增「随想」，可以和批注互相转换。复制给 Agent 时，可勾选部分待处理批注，随想和已解决项不会复制。
+- 支持一次解决全部待处理批注。删除或批量解决前会先确认。
+- 在浏览器里直接打开本地 HTML 演示稿，保留翻页和交互，可给文字、区域或当前页写批注。
+
+下载下方的 `md-preview-1.1.0.zip`，解压后在扩展管理页选择「加载已解压的扩展程序」。在扩展详情中开启「允许访问文件网址」即可自动预览。
+
 ## 1.0.5
 
 - Added anchored Markdown review cards with edit, delete, resolve and reopen actions. Copy open comments as a document revision prompt.

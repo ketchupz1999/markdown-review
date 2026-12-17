@@ -1,22 +1,22 @@
-MD Review previews local Markdown and HTML documents offline in your browser, with built-in margin review comments and one-click “Copy for Agent” export — designed for reviewing specs, technical docs, AI drafts, and local HTML slide decks. Everything stays on your device.
+Review local Markdown drafts and HTML presentations with MD Review. When a draft says “deleted after 30 days,” highlight the passage and ask when the clock starts. After reading, choose the comments you want to paste into your AI assistant.
 
-Features
+Review Markdown
 
-• Markdown margin comments & Copy for Agent: select any passage to leave a review note in the margin, manage open/resolved comments, and click “复制给 Agent” to copy all open comments in document order (with file path, quoted text, and feedback) ready to paste into AI coding agents.
-• Local HTML & slide deck floating review: open any local `.html` / `.htm` file natively (keeping scripts, animations, and slide navigation intact) with an isolated floating review bar and side drawer — comment on selected text, the current page/slide, or any picked visual element, click notes to jump back to the slide/section, and auto-hide in fullscreen presentation mode.
-• Rich Markdown & Mermaid diagrams: headings, tables, task lists, syntax-highlighted code, plus offline Mermaid sequence diagrams, flowcharts, state diagrams, and ER diagrams with an enlarged preview.
-• Navigation & Recent files: outline jump, local file tree, filename search (⌘/Ctrl + K), and a configurable “Recent” tab sorted by modification time.
-• Reading & media tools: light/dark themes, source view, adjustable font size, live auto-refresh on file edits, reading-position recovery, and standalone image zoom / original-size / fit controls.
-• Related files: static HTML preview with local CSS/images (plus one-click open in native HTML review mode) and CSS color swatches.
+• Click a highlight to find the matching card. Click again to cycle through overlapping comments.
+• Keep personal thoughts separate and convert them to comments when ready. Expand long comments and quotes to read them in full.
+• Copy all pending comments with 复制给 Agent or select a subset with the adjacent arrow. The clipboard includes the file path, quotes and full comments in document order. Personal thoughts and resolved comments stay out.
+• Edit, resolve or reopen comments. Deletion and bulk resolution ask for confirmation.
 
-Local by design
+Review local HTML slides
 
-All processing happens on your device. MD Review is read-only and never modifies source files, uploads documents, or sends telemetry. Review notes, recent file references, reading positions, and preferences stay in local browser storage only.
+Open a trusted local HTML document directly in the browser to keep animations and navigation working. Use the floating toolbar to comment on text, a chart or the current page. Filter by slide and jump back to a page on supported decks. The overlay hides in fullscreen.
 
-Getting started
+Read and navigate
 
-1. After installation, open the extension’s Details page and enable “Allow access to file URLs” (below “Allow in Incognito”).
-2. Open any local `.md` file in Chrome for automatic preview and margin review, or open any local `.html` file directly to use the floating review overlay.
-3. You can also click the toolbar icon to pick or drag-and-drop local files and folders at any time.
+Browse the file tree, outline and recent files or search by filename. The reader supports highlighted code, tables, task lists, offline Mermaid diagrams, image zoom, dark mode, automatic refresh and reading position recovery.
 
-The extension UI is in Simplified Chinese; documents can be in any language.
+Get started
+
+Enable “Allow access to file URLs” in extension details and open a local Markdown or HTML document. You can also click the owl to select files or folders manually. The interface is in Simplified Chinese.
+
+The extension reads files without editing them, stores notes locally and does not upload documents or contact AI services. Check copied text before pasting. HTML previews inside the reader block scripts. HTML opened directly in your browser can run its own scripts and make network requests.

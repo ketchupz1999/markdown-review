@@ -1,6 +1,8 @@
+export const isPending = note => !note.idea && !note.resolved;
+
 export function reviewPrompt(path, notes) {
   const comments = notes
-    .filter(note => !note.resolved)
+    .filter(isPending)
     .sort((a, b) =>
       (a.slideIndex ?? Number.MAX_SAFE_INTEGER) - (b.slideIndex ?? Number.MAX_SAFE_INTEGER) ||
       (a.start ?? 0) - (b.start ?? 0) ||

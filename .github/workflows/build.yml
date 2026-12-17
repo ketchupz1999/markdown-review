@@ -21,3 +21,33 @@ jobs:
           name: md-preview-extension
           path: release/md-preview-*.zip
           retention-days: 30
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.repository == 'ketchupz1999/markdown-review' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7.0.0
+        with:
+          name: md-preview-extension
+          path: release
+      - name: Verify package and publish release
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$TAG" == "v$version" ]] || { echo "Tag and package version differ"; exit 1; }
+          zip="release/md-preview-$version.zip"
+          unzip -tq "$zip"
+          unzip -p "$zip" manifest.json | jq -e --arg version "$version" '.version == $version'
+          notes=$(awk -v title="## $version" '/^## / { if (found) exit; found = ($0 == title); next } found { print }' docs/CHANGELOG.md)
+          [[ -n "${notes//[[:space:]]/}" ]] || { echo "Missing release notes for $TAG"; exit 1; }
+          gh release create "$TAG" "$zip" --verify-tag --title "Markdown Review $version" --notes "$notes"
