@@ -61,4 +61,4 @@ The extension keeps comments, thoughts, reading positions and preferences in you
 
 With Node.js 22.12+, run `npm ci` and `npm run package`. Load `dist/` for development or find the ZIP in `release/`.
 
-[Development](docs/DEVELOPMENT.md) · [Changelog](docs/CHANGELOG.md) · [Store materials](docs/chrome-store/README.md) · [Issues](https://github.com/ketchupz1999/markdown-review/issues) · [MIT license](LICENSE)
+[Development](docs/DEVELOPMENT.md) · [Changelog](docs/CHANGELOG.md) · [Store materials](docs/chrome-store/README.md) · [Issues](https://github.com/ketchupz1999/markdown-review/issues) · [MITNC-1.0 license](LICENSE)

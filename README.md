@@ -61,4 +61,4 @@
 
 使用 Node.js 22.12+，运行 `npm ci` 和 `npm run package`，在 `dist/` 加载扩展，或从 `release/` 取得 ZIP。
 
-[开发文档](docs/DEVELOPMENT.md) · [更新记录](docs/CHANGELOG.md) · [商店材料](docs/chrome-store/README.md) · [反馈问题](https://github.com/ketchupz1999/markdown-review/issues) · [MIT 许可](LICENSE)
+[开发文档](docs/DEVELOPMENT.md) · [更新记录](docs/CHANGELOG.md) · [商店材料](docs/chrome-store/README.md) · [反馈问题](https://github.com/ketchupz1999/markdown-review/issues) · [MITNC-1.0 许可](LICENSE)
